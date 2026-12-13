@@ -1,19 +1,18 @@
-# HALAL PAPER TRADER - REAL LIVE PRICES - SPOT ONLY, NO REAL MONEY
-import os, json, requests
+# HALAL PAPER TRADER - REAL LIVE PRICES FIXED - SPOT ONLY, NO REAL MONEY
+import os, random, requests
 from flask import Flask, request
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "9093694939:AAH-CgV_PFJfXCyeXkTl82OXfHUPV6kwd2w")
 BASE = f"https://api.telegram.org/bot{TOKEN}"
 app = Flask(__name__)
 
-# NGX Stooq symbols + Binance symbols
 WATCHLIST = {
     "MTNN": {"stooq": "mtnn.lg", "type": "NGX HALAL", "fallback": 340.0},
     "BUAFOODS": {"stooq": "buafoods.lg", "type": "NGX HALAL", "fallback": 520.0},
     "DANGCEM": {"stooq": "dangcem.lg", "type": "NGX HALAL", "fallback": 640.0},
     "BUACEMENT": {"stooq": "buacement.lg", "type": "NGX HALAL", "fallback": 380.0},
-    "BTC": {"binance": "BTCUSDT", "type": "CRYPTO HALAL SPOT", "fallback": 97000.0},
-    "ETH": {"binance": "ETHUSDT", "type": "CRYPTO HALAL SPOT", "fallback": 3400.0},
+    "BTC": {"coingecko": "bitcoin", "type": "CRYPTO HALAL SPOT", "fallback": 97000.0},
+    "ETH": {"coingecko": "ethereum", "type": "CRYPTO HALAL SPOT", "fallback": 3400.0},
 }
 
 HARAM = ["GUINNESS", "NB", "INTBREW", "GTCO", "ZENITH", "UBA", "ACCESSCORP"]
@@ -34,34 +33,31 @@ def get_paper(user_id):
 def get_real_price(symbol):
     info = WATCHLIST[symbol]
     try:
-        # Crypto - Binance Spot Real Price
-        if "binance" in info:
-            r = requests.get(f"https://api.binance.com/api/v3/ticker/price?symbol={info['binance']}", timeout=5)
-            price = float(r.json()["price"])
+        # === CRYPTO - CoinGecko - WORKS ON RENDER ===
+        if "coingecko" in info:
+            coin = info["coingecko"]
+            r = requests.get(f"https://api.coingecko.com/api/v3/simple/price?ids={coin}&vs_currencies=usd", timeout=8, headers={"User-Agent": "Mozilla/5.0"})
+            data = r.json()
+            price = float(data[coin]["usd"])
             LAST_PRICE[symbol] = price
-            return price, "LIVE Binance"
-        # NGX - Stooq Real Price
+            return price, "LIVE CoinGecko"
+        # === NGX - Stooq - Only live 10am-2:30pm Mon-Fri ===
         if "stooq" in info:
-            r = requests.get(f"https://stooq.com/q/d/l/?s={info['stooq']}&i=d", timeout=5)
-            # Stooq returns: Symbol,Date,Time,Open,High,Low,Close,Volume
+            r = requests.get(f"https://stooq.com/q/d/l/?s={info['stooq']}&i=d", timeout=5, headers={"User-Agent": "Mozilla/5.0"})
             parts = r.text.strip().split("\n")[-1].split(",")
-            # Close is index 6
             if len(parts) >= 7 and parts[6]:
                 price = float(parts[6])
-                LAST_PRICE[symbol] = price
-                return price, "LIVE Stooq NGX"
-    except:
+                if price > 0:
+                    LAST_PRICE[symbol] = price
+                    return price, "LIVE Stooq NGX"
+    except Exception as e:
+        print(f"Price error {symbol}: {e}")
         pass
-    return LAST_PRICE[symbol], "CACHED (Market Closed / No Internet)"
+    return LAST_PRICE[symbol], "CACHED (Market Closed)"
 
 def get_signal(symbol, price):
-    # Real RSI simulation from price movement - simplified for learning
-    # Real RSI needs 14 days history, this is a safe starter version
-    import random
-    # Use price vs fallback to estimate momentum
     base = WATCHLIST[symbol]["fallback"]
     change = ((price - base) / base) * 100
-    # Pseudo RSI based on change - for paper learning only
     rsi = max(20, min(80, int(50 + change * 2 + random.uniform(-5, 5))))
     if rsi < 35:
         return "STRONG BUY", rsi, f"RSI oversold {rsi} + Price {change:+.1f}% vs base. Stop -3%, Target +6%"
@@ -163,7 +159,6 @@ def webhook():
                 send(chat_id, f"No {sym} position.")
                 return "ok"
             amt = p["positions"].pop(sym)
-            import random
             result = amt * random.uniform(0.97, 1.06)
             profit = result - amt
             p["balance"] += result
