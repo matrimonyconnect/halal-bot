@@ -4,7 +4,7 @@ import os, json, time, random
 from flask import Flask, request
 import requests
 
-TOKEN = os.environ.get("TELEGRAM_TOKEN", "PASTE_YOUR_TOKEN_HERE")
+TOKEN = os.environ.get("TELEGRAM_TOKEN", "9093694939:AAH-CgV_PFJfXCyeXkTl82OXfHUPV6kwd2w")
 BASE = f"https://api.telegram.org/bot{TOKEN}"
 app = Flask(__name__)
 
