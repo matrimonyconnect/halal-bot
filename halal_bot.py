@@ -17,28 +17,89 @@ IS_FALLBACK = set()
 PORTFOLIO = {}
 PAPER = {}
 
+# ===== CLEAN HALAL VERSION - HARAM + DOUBTFUL REMOVED =====
+# Rule: If not 100% clear Halal, BLOCK it. Leave doubtful for what is clear.
+
 HARAM_SET = {
+    # Riba Banks - NGX
     "GTCO", "ZENITHBANK", "UBA", "ACCESSCORP", "FIDELITYBK", "FCMB",
     "STERLINGNG", "WEMABANK",
-    "AAVE", "COMP", "MKR", "LDO", "CAKE", "RLB", "FUN", "WIN"
+    # Riba / Lending / Staking Crypto
+    "AAVE", "COMP", "MKR", "LDO", "CAKE",
+    # Gambling
+    "RLB", "FUN", "WIN",
+    # Alcohol - HARAM - Was doubtful before, now HARAM
+    "GUINNESS", "NB", "CHAMPION",
+    "DEO", "DGE", "BUD", "HEIA", "HEINEKEN", "ANHEUSER", "DIAGEO",
+    # Tobacco
+    "BTI", "PM", "MO", "BAT",
+    # DOUBTFUL - REMOVED - Meme, Privacy, Collapsed, Stablecoin with interest, Mixed
+    "USDT", "USDC", "BNB", "DOGE", "SHIB", "PEPE", "WIF", "BONK", "FLOKI",
+    "XMR", "ZEC", "LUNC", "LUNA",
+    "OIL", "TSLA", "AMZN", "GOOGL", "META", "NFLX",
+    "DANGCEM", "BUACEMENT", "AIICO", "CUSTODIAN",
+    # Leverage tokens
+    "BTCUP", "BTCDOWN", "ETHUP", "ETHDOWN",
 }
+
 HARAM_REASON = {
-    "GTCO": "GTBank - Banking with interest (Riba)",
-    "ZENITHBANK": "Zenith Bank - Banking with interest (Riba)",
-    "UBA": "UBA Bank - Banking with interest (Riba)",
-    "ACCESSCORP": "Access Bank - Banking with interest (Riba)",
-    "FIDELITYBK": "Fidelity Bank - Banking with interest (Riba)",
-    "FCMB": "FCMB - Banking with interest (Riba)",
-    "STERLINGNG": "Sterling Bank - Banking with interest (Riba)",
-    "WEMABANK": "Wema Bank - Banking with interest (Riba)",
-    "AAVE": "Aave - Lending with interest (Riba)",
-    "COMP": "Compound - Lending with interest (Riba)",
-    "MKR": "Maker - Lending / interest (Riba)",
-    "LDO": "Lido - Staking interest (Riba)",
-    "CAKE": "PancakeSwap - Yield / interest (Riba)",
-    "RLB": "Rollbit - Gambling / Casino",
-    "FUN": "FunToken - Gambling",
-    "WIN": "Wink - Gambling",
+    "GTCO": "GTBank - Banking with interest (Riba) - HARAM",
+    "ZENITHBANK": "Zenith Bank - Banking with interest (Riba) - HARAM",
+    "UBA": "UBA Bank - Banking with interest (Riba) - HARAM",
+    "ACCESSCORP": "Access Bank - Banking with interest (Riba) - HARAM",
+    "FIDELITYBK": "Fidelity Bank - Banking with interest (Riba) - HARAM",
+    "FCMB": "FCMB - Banking with interest (Riba) - HARAM",
+    "STERLINGNG": "Sterling Bank - Banking with interest (Riba) - HARAM",
+    "WEMABANK": "Wema Bank - Banking with interest (Riba) - HARAM",
+    "AAVE": "Aave - Lending with interest (Riba) - HARAM",
+    "COMP": "Compound - Lending with interest (Riba) - HARAM",
+    "MKR": "Maker - Lending / interest (Riba) - HARAM",
+    "LDO": "Lido - Staking interest (Riba) - HARAM",
+    "CAKE": "PancakeSwap - Yield / interest (Riba) - HARAM",
+    "RLB": "Rollbit - Gambling / Casino - HARAM",
+    "FUN": "FunToken - Gambling - HARAM",
+    "WIN": "Wink - Gambling - HARAM",
+    "GUINNESS": "Guinness - Alcohol production - HARAM. Not doubtful, Haram. Avoid.",
+    "NB": "Nigerian Breweries - Alcohol production - HARAM. Avoid.",
+    "CHAMPION": "Champion Breweries - Alcohol production - HARAM. Avoid.",
+    "DEO": "Diageo / Guinness - Alcohol - HARAM",
+    "DGE": "Diageo - Alcohol - HARAM",
+    "BUD": "Anheuser-Busch - Alcohol - HARAM",
+    "HEIA": "Heineken - Alcohol - HARAM",
+    "HEINEKEN": "Heineken - Alcohol - HARAM",
+    "ANHEUSER": "Anheuser-Busch - Alcohol - HARAM",
+    "DIAGEO": "Diageo - Alcohol - HARAM",
+    "BTI": "British American Tobacco - Tobacco - HARAM",
+    "PM": "Philip Morris - Tobacco - HARAM",
+    "MO": "Altria - Tobacco - HARAM",
+    "BAT": "British American Tobacco - Tobacco - HARAM",
+    "USDT": "Tether - DOUBTFUL - Interest involved, reserves unclear. Removed. Use only for instant swap, not for holding/trading.",
+    "USDC": "USD Coin - DOUBTFUL - Interest involved. Removed.",
+    "BNB": "Binance Coin - DOUBTFUL - Has staking/interest, exchange token. Removed.",
+    "DOGE": "Dogecoin - DOUBTFUL - Meme, no real use, pure speculation. Removed.",
+    "SHIB": "Shiba Inu - DOUBTFUL - Meme, pure speculation. Removed.",
+    "PEPE": "Pepe - DOUBTFUL - Meme, pure speculation. Removed.",
+    "WIF": "Dogwifhat - DOUBTFUL - Meme. Removed.",
+    "BONK": "Bonk - DOUBTFUL - Meme. Removed.",
+    "FLOKI": "Floki - DOUBTFUL - Meme. Removed.",
+    "XMR": "Monero - DOUBTFUL - Privacy coin, used to hide transactions, scholars differ. Removed.",
+    "ZEC": "Zcash - DOUBTFUL - Privacy coin, hiding transactions. Removed.",
+    "LUNC": "Terra Classic - DOUBTFUL - Collapsed project, pure speculation. Removed.",
+    "LUNA": "Terra - DOUBTFUL - Collapsed once, high risk. Removed.",
+    "OIL": "Oil - DOUBTFUL - Scholars differ on futures, only Spot allowed but removed to be safe.",
+    "TSLA": "Tesla - DOUBTFUL - Cars + Bitcoin + interest debt, scholars differ. Removed.",
+    "AMZN": "Amazon - DOUBTFUL - Has interest income, mixed business. Removed.",
+    "GOOGL": "Google - DOUBTFUL - Has interest income, mixed. Removed.",
+    "META": "Meta/Facebook - DOUBTFUL - Ads + interest, mixed. Removed.",
+    "NFLX": "Netflix - DOUBTFUL - Entertainment, mixed content. Removed.",
+    "DANGCEM": "Dangote Cement - DOUBTFUL - Interest-bearing debt >30% in some years. Removed to be safe.",
+    "BUACEMENT": "BUA Cement - DOUBTFUL - Interest debt. Removed to be safe.",
+    "AIICO": "AIICO - DOUBTFUL - Insurance, scholars differ on Riba/Gharar. Removed.",
+    "CUSTODIAN": "Custodian - DOUBTFUL - Insurance, scholars differ. Removed.",
+    "BTCUP": "Leveraged Token - Riba / Gambling - HARAM",
+    "BTCDOWN": "Leveraged Token - Riba / Gambling - HARAM",
+    "ETHUP": "Leveraged Token - Riba / Gambling - HARAM",
+    "ETHDOWN": "Leveraged Token - Riba / Gambling - HARAM",
 }
 
 FALLBACK_NGX = {
@@ -47,8 +108,6 @@ FALLBACK_NGX = {
     "BUAFOODS": (760.60, 760.60),
     "SEPLAT": (16241.90, 16241.90),
     "PRESCO": (1656.80, 1656.80),
-    "DANGCEM": (1323.00, 1323.00),
-    "BUACEMENT": (512.00, 512.00),
     "NESTLE": (1690.00, 1690.00),
     "DANGSUGAR": (63.00, 63.00),
     "NASCON": (68.00, 68.00),
@@ -56,9 +115,10 @@ FALLBACK_NGX = {
     "OKOMUOIL": (920.00, 920.00),
 }
 
+# ✅ CLEAR HALAL ONLY - No doubtful
 HALAL_COINS = {
     "BTC": "✅ HALAL - Bitcoin - Digital gold",
-    "ETH": "✅ HALAL - Ethereum - Smart contracts",
+    "ETH": "✅ HALAL - Ethereum - Smart contracts - Spot only, do NOT stake",
     "SOL": "✅ HALAL - Solana - Fast blockchain",
     "XRP": "✅ HALAL - Ripple - Bank payments",
     "ADA": "✅ HALAL - Cardano",
@@ -76,19 +136,6 @@ HALAL_COINS = {
     "OP": "✅ HALAL - Optimism",
     "SUI": "✅ HALAL - Sui",
     "APT": "✅ HALAL - Aptos",
-    "USDT": "⚠️ DOUBTFUL - Tether - Interest involved, use only to swap",
-    "USDC": "⚠️ DOUBTFUL - USD Coin",
-    "BNB": "⚠️ DOUBTFUL - Binance Coin - Has staking/interest",
-    "DOGE": "⚠️ DOUBTFUL - Dogecoin - Meme",
-    "SHIB": "⚠️ DOUBTFUL - Shiba Inu - Meme",
-    "PEPE": "⚠️ DOUBTFUL - Pepe - Meme",
-    "WIF": "⚠️ DOUBTFUL - Dogwifhat - Meme",
-    "BONK": "⚠️ DOUBTFUL - Bonk - Meme",
-    "FLOKI": "⚠️ DOUBTFUL - Floki - Meme",
-    "XMR": "⚠️ DOUBTFUL - Monero - Privacy coin, used to hide transactions, scholars differ",
-    "ZEC": "⚠️ DOUBTFUL - Zcash - Privacy coin, hiding transactions",
-    "LUNC": "⚠️ DOUBTFUL - Terra Classic - Collapsed project, pure speculation",
-    "LUNA": "⚠️ DOUBTFUL - Terra - Collapsed once, high risk",
     "KAS": "✅ HALAL - Kaspa - Fast payments, like Bitcoin",
     "HBAR": "✅ HALAL - Hedera - Used by companies for payments",
     "VET": "✅ HALAL - VeChain - Supply chain tracking",
@@ -103,17 +150,9 @@ HALAL_COINS = {
     "XAU": "✅ HALAL - Gold",
     "SILVER": "✅ HALAL - Silver - Physical silver",
     "XAG": "✅ HALAL - Silver",
-    "OIL": "⚠️ DOUBTFUL - Oil - Scholars differ on futures, Spot only",
     "AAPL": "✅ HALAL - Apple - Phones, computers - Check debt ratio yearly",
     "MSFT": "✅ HALAL - Microsoft - Software, Windows, Office",
     "NVDA": "✅ HALAL - Nvidia - Computer chips for AI",
-    "TSLA": "⚠️ DOUBTFUL - Tesla - Cars + Bitcoin + interest debt, scholars differ",
-    "AMZN": "⚠️ DOUBTFUL - Amazon - Has interest income, mixed",
-    "GOOGL": "⚠️ DOUBTFUL - Google - Has interest income, mixed",
-    "META": "⚠️ DOUBTFUL - Meta/Facebook - Ads + interest, mixed",
-    "NFLX": "⚠️ DOUBTFUL - Netflix - Entertainment, mixed content",
-    "DANGCEM": "⚠️ DOUBTFUL - Dangote Cement - Has interest debt, check yearly",
-    "BUACEMENT": "⚠️ DOUBTFUL - BUA Cement - Has interest debt",
     "BUAFOODS": "✅ HALAL - BUA Foods - Food production",
     "MTNN": "✅ HALAL - MTN Nigeria - Telecom",
     "SEPLAT": "✅ HALAL - Seplat - Oil & Gas production, Spot only",
@@ -126,17 +165,12 @@ HALAL_COINS = {
     "TRANSCORP": "✅ HALAL - Transcorp - Power / Hotels",
     "UNILEVER": "✅ HALAL - Unilever - Food / Home products",
     "FLOURMILL": "✅ HALAL - Flour Mills - Food",
-    "GUINNESS": "⚠️ DOUBTFUL - Guinness - Alcohol production",
-    "NB": "⚠️ DOUBTFUL - Nigerian Breweries - Alcohol",
     "TOTAL": "✅ HALAL - TotalEnergies - Energy, Spot only",
     "CONOIL": "✅ HALAL - Conoil - Oil & Gas",
     "ETERNA": "✅ HALAL - Eterna - Oil & Gas",
     "TRANSCORPOWER": "✅ HALAL - Transcorp Power - Power",
-    "AIICO": "⚠️ DOUBTFUL - AIICO - Insurance, scholars differ",
-    "CUSTODIAN": "⚠️ DOUBTFUL - Custodian - Insurance, scholars differ",
     "VITAFOAM": "✅ HALAL - Vitafoam - Mattress / Foam",
     "CADBURY": "✅ HALAL - Cadbury - Food",
-    "CHAMPION": "⚠️ DOUBTFUL - Champion Breweries - Alcohol",
     "JAPAULGOLD": "✅ HALAL - Japaul Gold - Mining",
     "ARADEL": "✅ HALAL - Aradel - Oil & Gas",
 }
@@ -148,8 +182,6 @@ HALAL_CHECK_INFO = {
     "SEPLAT": "Business: Oil & Gas production - Halal (Spot). Avoid futures. Debt: Moderate. Verdict: HALAL - Spot only.",
     "PRESCO": "Business: Palm oil plantation - Halal. Debt: Low. Verdict: HALAL.",
     "OKOMUOIL": "Business: Palm oil - Halal. Debt: Low. Verdict: HALAL.",
-    "DANGCEM": "Business: Cement - Halal product, BUT company has interest-bearing debt >30% in some years. Verdict: DOUBTFUL - Scholars differ, check latest annual report debt ratio.",
-    "BUACEMENT": "Business: Cement - Halal product, BUT interest debt. Verdict: DOUBTFUL - Check debt ratio yearly.",
     "NESTLE": "Business: Food - Halal. Debt: Low-Moderate. Verdict: HALAL.",
     "DANGSUGAR": "Business: Sugar - Halal. Verdict: HALAL.",
     "NASCON": "Business: Salt / Food - Halal. Verdict: HALAL.",
@@ -164,29 +196,29 @@ HALAL_CHECK_INFO = {
     "AAPL": "Business: Phones/Computers - Halal. Has some interest income <5%. Debt low. Verdict: HALAL - Re-check yearly.",
     "MSFT": "Business: Software - Halal. Interest income small. Verdict: HALAL.",
     "NVDA": "Business: Chips - Halal. Verdict: HALAL.",
-    "GUINNESS": "Business: Alcohol - Haram product. Verdict: DOUBTFUL / HARAM - Avoid.",
-    "NB": "Business: Alcohol - Haram product. Verdict: DOUBTFUL / HARAM - Avoid.",
-    "AIICO": "Business: Insurance - Conventional insurance has Riba/Gharar. Scholars differ. Verdict: DOUBTFUL - Avoid if strict.",
+    "GUINNESS": "Business: Alcohol - HARAM product. Verdict: HARAM - Avoid completely.",
+    "NB": "Business: Alcohol - HARAM product. Verdict: HARAM - Avoid completely.",
+    "AIICO": "Business: Insurance - Conventional insurance has Riba/Gharar. Verdict: DOUBTFUL - Removed.",
 }
 
+# ✅ CLEAR HALAL NGX ONLY - 21 stocks (was 27, removed 6 haram/doubtful)
 NGX_STOCKS = {
-    "DANGCEM": "Dangote Cement", "BUACEMENT": "BUA Cement", "BUAFOODS": "BUA Foods",
+    "BUAFOODS": "BUA Foods",
     "MTNN": "MTN Nigeria",
     "SEPLAT": "Seplat Energy",
     "NESTLE": "Nestle Nigeria", "UNILEVER": "Unilever Nigeria", "DANGSUGAR": "Dangote Sugar",
-    "NASCON": "Nascon Allied", "FLOURMILL": "Flour Mills", "GUINNESS": "Guinness Nigeria",
-    "NB": "Nigerian Breweries", "TOTAL": "TotalEnergies Nigeria", "CONOIL": "Conoil",
+    "NASCON": "Nascon Allied", "FLOURMILL": "Flour Mills",
+    "TOTAL": "TotalEnergies Nigeria", "CONOIL": "Conoil",
     "ETERNA": "Eterna Oil", "JAIZBANK": "Jaiz Bank - Islamic Bank",
-    "TRANSCORP": "Transcorp", "TRANSCORPOWER": "Transcorp Power", "AIICO": "AIICO Insurance",
-    "CUSTODIAN": "Custodian Investment", "PRESCO": "Presco Palm Oil", "OKOMUOIL": "Okomu Oil",
-    "VITAFOAM": "Vitafoam", "CADBURY": "Cadbury Nigeria", "CHAMPION": "Champion Breweries",
+    "TRANSCORP": "Transcorp", "TRANSCORPOWER": "Transcorp Power",
+    "PRESCO": "Presco Palm Oil", "OKOMUOIL": "Okomu Oil",
+    "VITAFOAM": "Vitafoam", "CADBURY": "Cadbury Nigeria",
     "JAPAULGOLD": "Japaul Gold", "ARADEL": "Aradel Holdings",
 }
 
 YAHOO_MAP = {
-    "GOLD": "GC=F", "XAU": "GC=F", "SILVER": "SI=F", "XAG": "SI=F", "OIL": "CL=F",
-    "AAPL": "AAPL", "MSFT": "MSFT", "NVDA": "NVDA", "TSLA": "TSLA",
-    "AMZN": "AMZN", "GOOGL": "GOOGL", "META": "META", "NFLX": "NFLX",
+    "GOLD": "GC=F", "XAU": "GC=F", "SILVER": "SI=F", "XAG": "SI=F",
+    "AAPL": "AAPL", "MSFT": "MSFT", "NVDA": "NVDA",
     "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "USDJPY": "USDJPY=X", "AUDUSD": "AUDUSD=X",
     "USDCAD": "USDCAD=X", "NZDUSD": "NZDUSD=X", "USDCHF": "USDCHF=X", "EURGBP": "EURGBP=X",
     "EURJPY": "EURJPY=X", "GBPJPY": "GBPJPY=X", "AUDJPY": "AUDJPY=X", "CADJPY": "CADJPY=X",
@@ -194,23 +226,21 @@ YAHOO_MAP = {
     "GBPCHF": "GBPCHF=X", "USDNGN": "USDNGN=X", "EURNGN": "EURNGN=X", "GBPNGN": "GBPNGN=X",
 }
 NGX_YAHOO = {
-    "DANGCEM": "DANGCEM.LG", "BUACEMENT": "BUACEMENT.LG", "BUAFOODS": "BUAFOODS.LG",
+    "BUAFOODS": "BUAFOODS.LG",
     "MTNN": "MTNN.LG",
     "SEPLAT": "SEPLAT.LG",
     "NESTLE": "NESTLE.LG", "UNILEVER": "UNILEVER.LG", "DANGSUGAR": "DANGSUGAR.LG",
-    "NASCON": "NASCON.LG", "FLOURMILL": "FLOURMILL.LG", "GUINNESS": "GUINNESS.LG",
-    "NB": "NB.LG", "TOTAL": "TOTAL.LG", "CONOIL": "CONOIL.LG", "ETERNA": "ETERNA.LG",
+    "NASCON": "NASCON.LG", "FLOURMILL": "FLOURMILL.LG",
+    "TOTAL": "TOTAL.LG", "CONOIL": "CONOIL.LG", "ETERNA": "ETERNA.LG",
     "JAIZBANK": "JAIZBANK.LG", "TRANSCORP": "TRANSCORP.LG",
-    "TRANSCORPOWER": "TRANSCORPOWER.LG", "AIICO": "AIICO.LG", "CUSTODIAN": "CUSTODIAN.LG",
+    "TRANSCORPOWER": "TRANSCORPOWER.LG",
     "PRESCO": "PRESCO.LG", "OKOMUOIL": "OKOMUOIL.LG", "VITAFOAM": "VITAFOAM.LG",
-    "CADBURY": "CADBURY.LG", "CHAMPION": "CHAMPION.LG", "JAPAULGOLD": "JAPAULGOLD.LG",
+    "CADBURY": "CADBURY.LG", "JAPAULGOLD": "JAPAULGOLD.LG",
     "ARADEL": "ARADEL.LG",
 }
 YAHOO_MAP.update(NGX_YAHOO)
 
 NGX_EARNINGS = {
-    "DANGCEM": "Late Feb + Late July - Full Year & Half Year Results",
-    "BUACEMENT": "Late Feb + Late July",
     "BUAFOODS": "Late Feb + Late July",
     "MTNN": "Late Feb + Late July - Q1 in May, Q3 in Oct",
     "SEPLAT": "Late Feb + Late July - Q1 May, Q3 Oct",
@@ -229,8 +259,6 @@ DIVIDENDS = {
     "PRESCO": (70.00, 4.2, "June - Final", "Palm Oil - HIGH dividend, best in NGX"),
     "OKOMUOIL": (25.00, 2.7, "June - Final", "Palm Oil - Strong dividend"),
     "SEPLAT": (180.00, 1.1, "May + Aug + Nov - Quarterly in USD", "Oil - Pays in Dollars, 3-4x per year"),
-    "DANGCEM": (30.00, 2.3, "June - Final", "Cement - Big dividend"),
-    "BUACEMENT": (2.00, 0.4, "July - Final", "Cement - Low dividend"),
     "BUAFOODS": (5.50, 0.7, "Aug - Final", "Food - Growing dividend"),
     "NESTLE": (90.00, 5.3, "May - Final", "Food - HIGH yield, but price high"),
     "DANGSUGAR": (1.50, 2.4, "July - Final", "Sugar - Small dividend"),
@@ -252,7 +280,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "HALAL BOT LIVE - CRYPTO + NGX TROVE"
+    return "HALAL BOT LIVE - CRYPTO + NGX - CLEAN HALAL ONLY - NO HARAM NO DOUBTFUL"
 
 def send(chat_id, text):
     try:
@@ -505,6 +533,8 @@ def get_yahoo_data(yahoo_symbol):
 def get_price_value(symbol):
     try:
         s = symbol.upper()
+        if s in HARAM_SET:
+            return None
         if s in YAHOO_MAP:
             price, _ = get_yahoo_data(YAHOO_MAP[s])
             return price
@@ -516,6 +546,8 @@ def get_price_value(symbol):
 def get_price(symbol):
     try:
         s = symbol.upper()
+        if s in HARAM_SET:
+            return None
         price = get_price_value(s)
         if price:
             return f"{s}: ${price:,.2f}"
@@ -752,7 +784,7 @@ def get_gold_naira_text():
             f"Use /goldnaira anytime")
 
 def get_full_ngx_text():
-    out = "🇳🇬 NGX - ALL 27 HALAL STOCKS (Trove):\n\n"
+    out = "🇳🇬 NGX - ALL 21 HALAL STOCKS (Trove) - CLEAN:\n\n"
     buys = []
     sells = 0
     for c in list(NGX_STOCKS.keys()):
@@ -813,7 +845,7 @@ def get_morning_briefing():
     tz = pytz.timezone('Africa/Lagos')
     today = datetime.now(tz).strftime('%A %d %b')
     best_ngx = None
-    for c in ["MTNN", "JAIZBANK", "BUAFOODS", "SEPLAT", "PRESCO", "DANGCEM", "NESTLE", "TRANSCORP"]:
+    for c in ["MTNN", "JAIZBANK", "BUAFOODS", "SEPLAT", "PRESCO", "NESTLE", "TRANSCORP"]:
         d = get_signal_data(c)
         if d and d["signal"] == "BUY":
             if best_ngx is None or d["change"] > best_ngx["change"]:
@@ -956,7 +988,7 @@ def get_forex_naira_text():
 def get_halal_check_text(symbol):
     s = symbol.upper()
     if s in HARAM_SET:
-        return f"❌ {s} - HARAM\n{HARAM_REASON.get(s,'Riba / Gambling')}\n\nBot will NOT give signal. Choose Halal instead.\n\nThis is general info, not a fatwa. Ask a scholar."
+        return f"❌ {s} - BLOCKED - HARAM / DOUBTFUL\n{HARAM_REASON.get(s,'Riba / Gambling / Doubtful')}\n\nBot will NOT give signal. Choose Halal instead.\n\nThis is general info, not a fatwa. Ask a scholar."
     base = HALAL_COINS.get(s, "")
     detail = HALAL_CHECK_INFO.get(s, "")
     if not base and not detail:
@@ -1078,7 +1110,6 @@ def get_dividendbag_text(chat_id):
     lines += "\n\nDividend amounts are estimates from recent years - verify exact amount in Trove before buying."
     return lines
 
-# ===== NEW: WHY DID IT MOVE? =====
 def get_why_text(symbol):
     s = symbol.upper()
     d = get_signal_data(s)
@@ -1087,10 +1118,9 @@ def get_why_text(symbol):
     now = d["price"]; chg = d["change"]; sig = d["signal"]
     is_ngx = s in NGX_STOCKS
     unit = "₦" if is_ngx else "$"
-    # Check market-wide: sample 5 other NGX / Crypto
     others = []
     if is_ngx:
-        for c in ["MTNN", "PRESCO", "SEPLAT", "BUAFOODS", "DANGCEM"]:
+        for c in ["MTNN", "PRESCO", "SEPLAT", "BUAFOODS", "NESTLE"]:
             if c != s:
                 od = get_signal_data(c)
                 if od:
@@ -1102,7 +1132,6 @@ def get_why_text(symbol):
                 if od:
                     others.append(od["change"])
     avg_others = sum(others)/len(others) if others else 0
-    # Decide reason
     if abs(chg) < 1:
         reason = f"Nothing special - {s} is just moving sideways today ({chg:+.2f}%). Normal noise. No news needed."
         action = "HOLD - Wait for clear move. Check again tomorrow."
@@ -1137,12 +1166,12 @@ def handle(text, chat_id):
     text = text.strip()
     if text == "/start":
         daily_users.add(chat_id)
-        send(chat_id, "Assalamu Alaikum! Crypto + Gold + NGX Stocks - Halal Only, No Haram!\nSend /price BTC or /signal MTNN\n/market /ngx /ngxlist /top /track BTC /halal MTNN /prayer\nNEW: /ngx = ALL 27 NGX | /mybag = Portfolio | /briefing = Morning Briefing | /check MTNN = Halal Check\nNEW: /earnings = NGX Results | /whale = Whale Alert | /feesaver MTNN 10000 = Fee Saver\nNEW: /dividend = Dividend Hunter | /dividendbag = Your Dividend\nNEW: /why MTNN = Why Did It Move?\nNEW: /goldnaira - Gold price in Naira")
+        send(chat_id, "Assalamu Alaikum! Crypto + Gold + NGX Stocks - Halal Only, No Haram, No Doubtful!\nSend /price BTC or /signal MTNN\n/market /ngx /ngxlist /top /track BTC /halal MTNN /prayer\nNEW: /ngx = ALL 21 HALAL NGX | /mybag = Portfolio | /briefing = Morning Briefing | /check MTNN = Halal Check\nNEW: /earnings = NGX Results | /whale = Whale Alert | /feesaver MTNN 10000 = Fee Saver\nNEW: /dividend = Dividend Hunter | /dividendbag = Your Dividend\nNEW: /why MTNN = Why Did It Move?\nNEW: /goldnaira - Gold price in Naira\n\n❌ BLOCKED: Guinness, Alcohol, Banks with Riba, Gambling, Meme coins, Privacy coins - All removed.")
     elif text.startswith("/price"):
         parts = text.split()
         coin = parts[1].upper() if len(parts) > 1 else "BTC"
         if coin in HARAM_SET:
-            send(chat_id, f"❌ {coin} is HARAM - {HARAM_REASON.get(coin,'Riba / Gambling')}\nRemoved from bot. Try Halal: /price MTNN or /price JAIZBANK")
+            send(chat_id, f"❌ {coin} is BLOCKED - {HARAM_REASON.get(coin,'Riba / Gambling / Doubtful')}\nRemoved from bot. Try Halal: /price MTNN or /price JAIZBANK")
         elif coin in NGX_STOCKS:
             d = get_signal_data(coin)
             if d:
@@ -1159,7 +1188,7 @@ def handle(text, chat_id):
         parts = text.split()
         coin = parts[1].upper() if len(parts) > 1 else "BTC"
         if coin in HARAM_SET:
-            send(chat_id, f"❌ {coin} is HARAM - {HARAM_REASON.get(coin,'Riba / Gambling')}\n\nI will not give a signal for Haram. Choose Halal instead:\nHalal NGX: MTNN, JAIZBANK, BUAFOODS, PRESCO, SEPLAT\nUse /signal MTNN")
+            send(chat_id, f"❌ {coin} is BLOCKED - {HARAM_REASON.get(coin,'Riba / Gambling / Doubtful')}\n\nI will not give a signal for Haram/Doubtful. Choose Halal instead:\nHalal NGX: MTNN, JAIZBANK, BUAFOODS, PRESCO, SEPLAT\nUse /signal MTNN")
         elif coin in NGX_STOCKS:
             send(chat_id, get_ngx_signal_text(coin))
         else:
@@ -1171,7 +1200,7 @@ def handle(text, chat_id):
             parts = text.split()
             coin = parts[1].upper() if len(parts) > 1 else "BTC"
             if coin in HARAM_SET:
-                send(chat_id, f"❌ Cannot track {coin} - HARAM. Choose Halal.")
+                send(chat_id, f"❌ Cannot track {coin} - BLOCKED HARAM/DOUBTFUL. Choose Halal.")
                 return
             d = get_signal_data(coin)
             if not d:
@@ -1202,15 +1231,15 @@ def handle(text, chat_id):
             parts = text.split()
             amt = float(parts[1])
             rate = get_usd_ngn_rate()
-            send(chat_id, f"{amt} USDT = {amt*rate:,.0f} NGN (rate ₦{rate:,.0f})")
+            send(chat_id, f"{amt} USD = {amt*rate:,.0f} NGN (rate ₦{rate:,.0f})")
         except:
-            send(chat_id, "Use: /convert 100 USDT")
+            send(chat_id, "Use: /convert 100")
     elif text.startswith("/alert"):
         try:
             parts = text.split()
             coin = parts[1].upper()
             if coin in HARAM_SET:
-                send(chat_id, f"❌ Cannot set alert for {coin} - HARAM.")
+                send(chat_id, f"❌ Cannot set alert for {coin} - BLOCKED HARAM/DOUBTFUL.")
                 return
             target = float(parts[2])
             ALERTS.setdefault(chat_id, []).append((coin, target))
@@ -1241,19 +1270,19 @@ def handle(text, chat_id):
         city = parts[1] if len(parts) > 1 else "Kano"
         send(chat_id, get_prayer(city))
     elif text == "/halal list":
-        msg = "📋 ALL COINS - HALAL ONLY BOT:\n\n✅ HALAL:\nBTC ETH SOL XRP ADA LINK AVAX DOT LTC MATIC TRX XLM ATOM NEAR ALGO ARB OP SUI APT KAS HBAR VET FET RENDER INJ SEI TIA JUP PYTH\n\n⚠️ DOUBTFUL:\nUSDT USDC BNB DOGE SHIB PEPE WIF BONK FLOKI XMR ZEC LUNC LUNA\n\n❌ HARAM: Removed from bot - Bot will not show Haram.\n\nGOLD / STOCKS:\n✅ GOLD SILVER AAPL MSFT NVDA\n⚠️ TSLA AMZN GOOGL META NFLX OIL\n\nNGX HALAL: MTNN SEPLAT BUAFOODS JAIZBANK PRESCO\nNGX HARAM: Removed - No Riba Banks\n\nCheck one: /halal GOLD or /halal MTNN or /check MTNN"
+        msg = "📋 ALL COINS - HALAL ONLY BOT - CLEAN:\n\n✅ HALAL:\nBTC ETH SOL XRP ADA LINK AVAX DOT LTC MATIC TRX XLM ATOM NEAR ALGO ARB OP SUI APT KAS HBAR VET FET RENDER INJ SEI TIA JUP PYTH\n\n❌ BLOCKED - HARAM / DOUBTFUL - Removed:\nGUINNESS NB CHAMPION - Alcohol HARAM\nUSDT USDC BNB DOGE SHIB PEPE WIF BONK FLOKI XMR ZEC LUNC LUNA - Doubtful\nTSLA AMZN GOOGL META NFLX DANGCEM BUACEMENT AIICO CUSTODIAN - Doubtful\nBanks with Riba, Lending, Gambling - Haram\n\nGOLD / STOCKS:\n✅ GOLD SILVER AAPL MSFT NVDA\n\nNGX HALAL: MTNN SEPLAT BUAFOODS JAIZBANK PRESCO\nNGX HARAM: Removed - No Riba Banks, No Alcohol\n\nCheck one: /halal GOLD or /halal MTNN or /check MTNN"
         send(chat_id, msg)
     elif text.startswith("/check"):
         try:
             coin = text.split()[1].upper()
             send(chat_id, get_halal_check_text(coin))
         except:
-            send(chat_id, "Use: /check MTNN or /check DANGCEM or /check BTC")
+            send(chat_id, "Use: /check MTNN or /check GUINNESS or /check BTC")
     elif text.startswith("/halal"):
         try:
             coin = text.split()[1].upper()
             if coin in HARAM_SET:
-                send(chat_id, f"{coin}: ❌ HARAM - {HARAM_REASON.get(coin,'Riba / Gambling')}\nRemoved from bot. Choose Halal instead.\n\nThis is general info, not a fatwa. Ask a scholar for your situation.")
+                send(chat_id, f"{coin}: ❌ BLOCKED - {HARAM_REASON.get(coin,'Riba / Gambling / Doubtful')}\nRemoved from bot. Choose Halal instead.\n\nThis is general info, not a fatwa. Ask a scholar for your situation.")
             else:
                 result = HALAL_COINS.get(coin, "❓ I don't have a ruling for this yet.")
                 send(chat_id, f"{coin}: {result}\n\nThis is general info, not a fatwa. Ask a scholar for your situation.\n\nFor full check: /check {coin}")
@@ -1268,8 +1297,8 @@ def handle(text, chat_id):
                 out += f"{c}: ${d['price']:,.2f} ({d['change']:+.1f}%) - {emoji}\nEntry ${d['price']:,.2f} SL ${d['sl']:,.2f} TP ${d['tp']:,.2f}\n\n"
         send(chat_id, out)
     elif text == "/stocks":
-        out = "📈 STOCKS:\n\n"
-        for c in ["AAPL", "MSFT", "NVDA", "TSLA", "GOLD", "SILVER"]:
+        out = "📈 STOCKS - HALAL ONLY:\n\n"
+        for c in ["AAPL", "MSFT", "NVDA", "GOLD", "SILVER"]:
             d = get_signal_data(c)
             if d:
                 emoji = "🟢 BUY" if d["signal"] == "BUY" else "🔴 SELL" if d["signal"] == "SELL" else "🟡 HOLD"
@@ -1286,7 +1315,7 @@ def handle(text, chat_id):
         out += "\nUse /price EURUSD or /signal EURUSD"
         send(chat_id, out)
     elif text == "/ngx" or text == "/trove" or text == "/nigeria":
-        send(chat_id, "⏳ Loading ALL 27 NGX... please wait 30 sec...")
+        send(chat_id, "⏳ Loading ALL 21 HALAL NGX... please wait 30 sec...")
         send(chat_id, get_full_ngx_text())
     elif text == "/ngx5":
         send(chat_id, "⏳ Loading NGX Top 5... please wait 10 sec...")
@@ -1296,11 +1325,11 @@ def handle(text, chat_id):
             if d:
                 emoji = "🟢 BUY" if d["signal"] == "BUY" else "🔴 SELL" if d["signal"] == "SELL" else "🟡 HOLD"
                 out += f"{c}: ₦{d['price']:,.2f} ({d['change']:+.2f}%) - {emoji}\n"
-        out += "\nUse /signal MTNN\nUse /ngx for ALL 27 Halal NGX stocks"
+        out += "\nUse /signal MTNN\nUse /ngx for ALL 21 Halal NGX stocks"
         send(chat_id, out)
     elif text == "/ngxlist":
-        msg = "📋 ALL NGX STOCKS IN BOT - HALAL ONLY (27):\n\n" + ", ".join(list(NGX_STOCKS.keys()))
-        msg += "\n\nHaram banks REMOVED.\nCheck one: /signal MTNN or /check MTNN"
+        msg = "📋 ALL NGX STOCKS IN BOT - HALAL ONLY (21):\n\n" + ", ".join(list(NGX_STOCKS.keys()))
+        msg += "\n\nHaram + Doubtful REMOVED: Guinness, NB, Champion, DANGCEM, BUACEMENT, AIICO, Custodian, Riba Banks.\nCheck one: /signal MTNN or /check MTNN"
         send(chat_id, msg)
     elif text.startswith("/add"):
         try:
@@ -1309,7 +1338,7 @@ def handle(text, chat_id):
             qty = float(parts[2])
             entry = float(parts[3])
             if coin in HARAM_SET:
-                send(chat_id, f"❌ Cannot add {coin} - HARAM.")
+                send(chat_id, f"❌ Cannot add {coin} - BLOCKED HARAM/DOUBTFUL.")
                 return
             PORTFOLIO.setdefault(chat_id, []).append({"coin": coin, "qty": qty, "entry": entry})
             unit = "₦" if coin in NGX_STOCKS else "$"
@@ -1372,36 +1401,53 @@ def handle(text, chat_id):
             parts = text.split()
             coin = parts[1].upper()
             qty = float(parts[2]) if len(parts) > 2 else 100
-            send(chat_id, get_dividend_one_text(coin, qty))
+            if coin in HARAM_SET:
+                send(chat_id, f"❌ {coin} is BLOCKED - {HARAM_REASON.get(coin,'Haram/Doubtful')}")
+            else:
+                send(chat_id, get_dividend_one_text(coin, qty))
         except:
-            send(chat_id, "Use: /dividend PRESCO 100\nOr: /dividend MTNN 100\nOr: /dividend for all")
+            send(chat_id, "Use: /dividend PRESCO 100")
     elif text.startswith("/why"):
         try:
             coin = text.split()[1].upper()
-            send(chat_id, get_why_text(coin))
+            if coin in HARAM_SET:
+                send(chat_id, f"❌ {coin} is BLOCKED - {HARAM_REASON.get(coin,'Haram/Doubtful')}")
+            else:
+                send(chat_id, get_why_text(coin))
         except:
-            send(chat_id, "Use: /why MTNN\nOr: /why PRESCO\nOr: /why BTC")
+            send(chat_id, "Use: /why MTNN or /why BTC")
+    elif text == "/help":
+        send(chat_id, "🕌 HALAL BOT - CLEAN VERSION\n\n/price BTC - Price\n/signal MTNN - Signal\n/ngx - All 21 Halal NGX\n/halal MTNN - Halal Check\n/check MTNN - Full Halal Check\n/halal list - All Halal List\n/mybag - Your Portfolio\n/dividend - Dividend Hunter\n/why MTNN - Why Did It Move?\n/goldnaira - Gold in Naira\n/prayer - Prayer Times\n/briefing - Morning Briefing\n\n❌ Guinness, Alcohol, Riba Banks, Meme, Privacy - All BLOCKED")
     else:
-        send(chat_id, "Send /price BTC or /signal MTNN or /market or /ngx or /halal MTNN\nNEW: /ngx = ALL 27 NGX | /mybag = Portfolio | /briefing = Morning 8:30am | /check MTNN = Halal Check\nNEW: /earnings = NGX Results | /whale = Whale Alert | /feesaver MTNN 10000 = Fee Saver\nNEW: /dividend = Dividend Hunter | /why MTNN = Why Did It Move?\n/add MTNN 100 @ 796 to track your buy | /goldnaira | /salah")
+        # Unknown - try as symbol
+        coin = text.replace("/", "").upper().split()[0]
+        if coin in HARAM_SET:
+            send(chat_id, f"❌ {coin} is BLOCKED - {HARAM_REASON.get(coin,'Haram/Doubtful')}")
+        elif coin in HALAL_COINS or coin in NGX_STOCKS:
+            if coin in NGX_STOCKS:
+                send(chat_id, get_ngx_signal_text(coin))
+            else:
+                send(chat_id, get_signal(coin))
+        else:
+            send(chat_id, "Unknown command. Try /help or /signal BTC or /signal MTNN")
 
-def listen():
-    print("LISTEN STARTED")
-    offset = 0
-    while True:
-        try:
-            r = requests.get(f"{BASE}/getUpdates", params={"offset": offset, "timeout": 30}, timeout=35).json()
-            for u in r.get("result", []):
-                offset = u["update_id"] + 1
-                msg = u.get("message", {})
-                t = msg.get("text", "")
-                cid = msg.get("chat", {}).get("id")
-                if t and cid:
-                    handle(t, cid)
-        except Exception as e:
-            print("LISTEN FAIL", e)
-
-threading.Thread(target=listen, daemon=True).start()
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    try:
+        from flask import request
+        data = request.get_json(force=True)
+        if "message" in data:
+            msg = data["message"]
+            chat_id = msg["chat"]["id"]
+            text = msg.get("text", "")
+            if text:
+                handle(text, chat_id)
+        return "OK", 200
+    except Exception as e:
+        print("WEBHOOK FAIL", e)
+        return "OK", 200
 
 if __name__ == "__main__":
+    import os
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
